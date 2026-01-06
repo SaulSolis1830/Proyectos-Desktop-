@@ -1,0 +1,68 @@
+@media (min-width: 430px)
+{
+    .login-wrapper {
+        width: 366px;
+    }
+}
+body{
+    background-image: url('../../img/Corp.jpeg');
+    background-size: cover;
+    background-position: center center;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+}
+#login{
+    margin-left: 50px;
+}
+
+.login-wrapper {
+    background-color: #fff;
+    padding: 32px;
+    width: 350px;
+    max-width: 100%;
+    height: 470px;
+
+    box-shadow: -4px 1px 13px -2px rgba(64,64,64,0.61);
+    -webkit-box-shadow: -4px 1px 13px -2px rgba(64,64,64,0.61);
+    -moz-box-shadow: -4px 1px 13px -2px rgba(64,64,64,0.61);
+}
+
+.login-logo-wrapper {
+    background-color: #fff;
+    padding: 10px;
+    margin-bottom: 16px;
+    margin-top: 0;
+    margin-left: -32px;
+    margin-right: -32px;
+    margin-bottom: 22px;
+}
+
+
+.login-logo {
+    display: block;
+    width: 48px !important;
+    height: 24px !important;
+    background-color: rgba(0,0,0,0);
+    margin: 0 auto;
+}
+
+.login-logo {
+    width: 147px !important;
+    height: 72px !important;
+}
+
+#btn-login{
+    border-radius: none!important;
+    background-color: #005abb;
+    color: #fff;
+}
+
+#form-login input{
+    border: 1px solid rgba(0,0,0,.1);
+}
+
+.title-company :nth-child(1){
+    font-weight: bolder;
+    font-size: 20px;
+}

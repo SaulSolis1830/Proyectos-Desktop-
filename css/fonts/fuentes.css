@@ -1,0 +1,39 @@
+@font-face{
+    font-family: 'monserrat-regular';
+    src: url('monserrat/Montserrat-Regular.ttf');
+}
+
+@font-face{
+    font-family: 'monserrat-medium';
+    src: url('monserrat/Montserrat-Medium.ttf');
+}
+
+@font-face{
+    font-family: 'monserrat-sbold';
+    src: url('monserrat/Montserrat-SemiBold.ttf');
+}
+
+@font-face{
+	font-family: 'roboto-light';
+	src: url('roboto/Roboto-Light.ttf');
+}
+
+@font-face{
+	font-family: 'roboto-ligth';
+	src: url('roboto/Roboto-Light.ttf');
+}
+
+@font-face{
+	font-family: 'roboto-regular';
+	src: url('roboto/Roboto-Regular.ttf');
+}
+
+@font-face{
+	font-family: 'roboto-medium';
+	src: url('roboto/Roboto-Medium.ttf');
+}
+
+@font-face{
+	font-family: 'roboto-bold';
+	src: url('roboto/Roboto-Bold.ttf');
+}

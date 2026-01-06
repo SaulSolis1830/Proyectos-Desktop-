@@ -1,0 +1,18 @@
+
+.row-filters{
+    margin-bottom: 10px;
+}
+
+#desviaciones_menus{
+     display: inline-block;
+}
+
+#desviaciones_totales{
+    display: inline-block;
+    
+}
+
+#desviaciones_totales button{
+    color: white;
+    font-weight: bold;
+}

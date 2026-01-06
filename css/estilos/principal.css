@@ -1,0 +1,184 @@
+@import url('../fonts/fuentes.css');
+* {
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+}
+
+body{
+    height: 100vh;
+}
+
+.navbar {
+    margin-bottom: 15px;
+}
+
+.text-header-nav-span{
+    position: relative;
+    left: 30px;
+    top: 15px;
+    font-size: 25px;
+}
+
+.text-header-nav-span :nth-child(1){
+    font-weight: bolder;
+  
+}
+#subtitle-audit{
+    font-weight: bolder;
+    color: #005abb;
+}
+
+#audit-quincena{
+    font-weight: bolder;
+    color: #005abb;
+}
+
+#img-logo{
+    width: 157.5px;
+    height: 77px;
+    left: 20px;
+    position: relative;
+}
+
+.wrapper {
+    width: 100%;
+    -webkit-box-shadow: 0px 21px 41px -13px rgba(0, 0, 0, 0.18);
+    -moz-box-shadow: 0px 21px 41px -13px rgba(0, 0, 0, 0.18);
+    box-shadow: 0px 21px 41px -13px rgba(0, 0, 0, 0.18);
+}
+
+.no-gutters {
+    margin-right: 0;
+    margin-left: 0;
+}
+.info-wrap {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.info-wrap h3 {
+    color: #fff;
+}
+
+.form-control{
+    border: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 0;
+}
+
+#desviacion-fecha{
+    padding-left: 15px;
+}
+
+.recomendaciones-titulo{
+    color: black;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.lista-tips{
+    margin-left: 15px;
+}
+
+.lista-tips li{
+    color: #fff;
+}
+
+#form-message-success{
+    display: none;
+}
+
+.title-info-dev{
+    font-family: 'roboto-medium';
+    margin-bottom: 1px;
+    display: inline-block;
+}
+
+.mydivider{
+    height: 2px;
+    background-color: #2C7AE3;
+    margin: 5px 0px;
+}
+
+.mydivider2{
+    height: 1px;
+    margin: 5px 0px;
+    border-bottom: 2px dotted #2C7AE3;
+}
+.content-files{
+    border: 1px solid #D5DBDB;
+    border-width: thin;
+    border-radius: 2px;
+    padding: 3px;
+    margin-bottom: 5px;
+    min-height: 35px;
+}
+
+.dev-info-span{
+    font-family: 'roboto-regular';
+    font-size: 15px;
+}
+
+.buttons{
+    margin-left: 3px;
+}
+
+
+/*  loader */
+.loader {
+    /* position:absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto; */
+
+	margin: auto;
+    margin-left: 10px;
+	display: none;
+    border: 5px solid #f3f3f3; /* Light grey */
+    border-top: 5px solid #2C7AE3; /* Blue */
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    animation: spin 1s linear infinite;
+}
+
+.loader.active {
+	display: inline-block;
+}
+
+input[type="radio"] {
+    transform: scale(1.5); /* Increase the size of the checkbox */
+    margin-right: 10px;
+}
+
+
+
+.bordered-image-green {
+    border: 6px solid rgba(0, 128, 0, 0.6); /* Slightly transparent green border */
+    border-radius: 15px; /* Rounded corners */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1), 0 6px 20px rgba(0, 0, 0, 0.1); /* Soft shadows */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth transitions for hover effects */
+    height: 168px;
+}
+
+.bordered-image {
+    border-radius: 15px; /* Rounded corners */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1), 0 6px 20px rgba(0, 0, 0, 0.1); /* Soft shadows */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth transitions for hover effects */
+    width: auto;
+}
+
+.bordered-image-red {
+    border: 6px solid rgba(218, 3, 3, 0.6); /* Slightly transparent green border */
+    border-radius: 15px; /* Rounded corners */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1), 0 6px 20px rgba(0, 0, 0, 0.1); /* Soft shadows */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth transitions for hover effects */
+    height: 168px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

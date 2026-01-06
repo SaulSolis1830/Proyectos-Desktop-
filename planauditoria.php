@@ -1,0 +1,249 @@
+<?php
+    session_start();
+    include_once "clases/interfaz.php";
+
+    if (!isset($_SESSION['user'])) {
+        header('location: index.php');
+    }
+
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schott Pharma - 5S's Audits</title>
+
+    <link rel="stylesheet" href="css/bootstrap/bootstrap.css">
+    <link rel="stylesheet" href="css/estilos/principal.css">
+    
+    <!-- Fontawesome -->
+    <link rel="stylesheet" href="css/fontawesome/css/all.css">    
+
+    <!-- favicon -->
+	<link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <nav class="navbar navbar-light bg-light">
+        <a class="navbar-brand" href="#">
+            <img src="img/schott_logo_web.jpg" class="d-inline-block align-top" alt="" id="img-logo">
+
+            <span class="text-header text-header-nav-span"> <span>LEAN</span> <span id="subtitle-deviation">5S's Audits</span></span>
+        </a>
+
+        <ul class="nav justify-content-end">
+            <?php echo $menu; ?>
+        </ul>
+    </nav>
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                5S's - Mi Plan de Auditorias
+                <select class="form-select" id="select-aud-year" aria-label="Default select example">
+                        <option value="2024">2024</option>
+                        <option value="2025" selected>2025</option>
+                        <option value="2026">2026</option>
+                        <option value="2027">2027</option>
+                    </select>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-lg-3">
+                        <!-- <label for="">Filtrar por estatus:</label>
+                        <select name="" id="">
+                            <option value="">Todas</option>
+                            <option value="">Abiertas</option>
+                            <option value="">Cerradas</option>
+                        </select> -->
+                    </div>
+                </div>
+                <table class="table table-sm table-bordered">
+                    <thead>
+                        <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Auditor</th>
+                        <th scope="col">Area</th>
+                        <th scope="col">Subgrupo</th>
+                        <th scope="col">Estatus</th>
+                        <th scope="col">Año</th>
+                        <th scope="col">Quincena</th>
+                        <th scope="col">Fecha</th>
+                        <th scope="col">Punta estrella</th>
+                        <th class="text-center" scope="col">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-plan-auditorias">
+                       
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="modal fade" id="modalDetalles" tabindex="-1" role="dialog" aria-labelledby="modalDetalles" aria-hidden="true">
+            <div class="modal-dialog modal-xl">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLongTitle">Auditoria : <span id="title-m-folio-m">xxxx</span></h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true" class='fas fa-window-close'></span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row d-flex justify-content-around">
+                            <div class="col-lg-3">
+                                <p class="title-info-dev">Auditado:</p>
+                                <span class="dev-info-span" id="aud-auditado"></span>
+                            </div>
+                            <div class="col-lg-3">
+                                <p class="title-info-dev">Grupo:</p>
+                                <span class="dev-info-span" id="aud-grupo"></span>
+                            </div>
+                            <div class="col-lg-4">
+                                <p class="title-info-dev">Subgrupo:</p>
+                                <span class="dev-info-span" id="aud-subgrupo"></span>
+                            </div>
+                            <div class="col-lg-2">
+                                 <p class="title-info-dev">Fecha:</p>
+                                <span class="dev-info-span" id="aud-fecha"></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                            <table class="table table-sm table-bordered">
+                                <thead>
+                                    <tr>
+                                    <th scope="col">Paso</th>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Punto a evaluar</th>
+                                    <th scope="col">Punto de verificacion</th>
+                                    <th scope="col text-center"><i class="fa fa-thumbs-up text-center text-success"></i></th>
+                                    <th scope="col text-center"><i class="fa fa-thumbs-down text-center text-danger"></i></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-results">
+
+                                </tbody>
+                            </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                    <div class="row d-flex justify-content-around">
+                            <div class="col">
+                                <p class="title-info-dev">Aciertos:</p>
+                                <span class="dev-info-span" id="aud-aciertos"></span>
+                            </div>
+                            <div class="col">
+                                <p class="title-info-dev">Calificacion:</p>
+                                <span class="dev-info-span" id="aud-calificacion"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="modalProcesar" tabindex="-1" role="dialog" aria-labelledby="modalProcesar" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLongTitle">Desviacion : <span id="title-m-folio-p">xxxx</span></h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true" class='fas fa-window-close'></span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-lg-8">
+                                <div class="form-group">
+                                    <label class="label" for="name">Comentarios:</label>
+                                    <input type="text" class="form-control" name="desviacion-comentarios" id="desviacion-comentarios">
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label class="label" for="name">Archivos:</label>
+                                    <input type="file" class="form-control" name="desviacion-archivosResponsable" id="desviacion-archivosResponsable" multiple  accept="image/*">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <div class="loader" id="loader1"></div>
+                        <button type="button" class="btn btn-primary" id="btn-closeDeviation">Cerrar desviacion</button>
+                    </div>
+                </div>
+            </div>    
+        </div>
+        <div class="modal fade" id="modalFechacompromiso" tabindex="-1" role="dialog" aria-labelledby="modalFechacompromiso" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLongTitle">Desviacion : <span id="title-m-folio-f">xxxx</span></h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true" class='fas fa-window-close'></span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    <label class="label" for="name">Fecha compromiso de cierre</label>
+                                    <input type="date" class="form-control" name="desviacion-fechaCompromiso" id="desviacion-fechaCompromiso">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <div class="loader" id="loader2"></div>
+                        <button type="button" class="btn btn-primary" id="btn-updateFecha">Actualizar Fecha</button>
+                    </div>
+                </div>
+            </div>    
+        </div>
+        <div class="modal fade" id="modalNotificacion" tabindex="-1" role="dialog" aria-labelledby="modalNotificacion" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLongTitle">Desviacion : <span id="title-m-folio-n">xxxx</span></h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true" class='fas fa-window-close'></span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    <label class="label" for="name">Mensaje</label>
+                                    <input type="text" class="form-control" name="desviacion-Notificacion" id="desviacion-Notificacion">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <div class="loader" id="loader2"></div>
+                        <button type="button" class="btn btn-primary" id="btn-sendNotificacion">Enviar notificacion</button>
+                    </div>
+                </div>
+            </div>    
+        </div>
+        <div style='border-style: 1px solid #005abb;'></div>
+        <script src="js/jquery/jquery-3.3.1.min.js"></script>
+        <script src="js/bootstrap/bootstrap.js"></script>
+        <script src="js/sweetalert/sweetalert.js"></script>
+        <script src="js/main.js"></script>
+        <script src="js/frontend/planauditorias.js"></script>
+
+        <script>
+            $(document).ready(function(){	
+                getPlanAuditByUser();
+            })
+
+
+            añoP.addEventListener('change', () => {
+                getPlanAuditByUser();
+                });
+        </script>
+
+</body>
+</html>

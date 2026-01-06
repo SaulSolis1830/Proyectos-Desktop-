@@ -1,0 +1,269 @@
+<?php
+    session_start();
+    include_once "clases/interfaz.php";
+
+    if (!isset($_SESSION['usuario'])) {
+        header('location: index.php');
+    }
+
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schott Pharma - EHS Deviations</title>
+
+    <link rel="stylesheet" href="css/bootstrap/bootstrap.css">
+    <link rel="stylesheet" href="css/estilos/principal.css">
+    
+    <!-- Fontawesome -->
+    <link rel="stylesheet" href="css/fontawesome/css/all.css">    
+
+    <!-- favicon -->
+	<link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <nav class="navbar navbar-light bg-light">
+        <a class="navbar-brand" href="#">
+            <img src="img/schott_logo_web.jpg" class="d-inline-block align-top" alt="" id="img-logo">
+
+            <span class="text-header text-header-nav-span"> <span>EHS</span> <span id="subtitle-deviation">Deviations</span></span>
+        </a>
+
+        <ul class="nav justify-content-end">
+            <?php echo $menu; ?>
+        </ul>
+    </nav>
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                Desviaciones EHS - Mis desviaciones
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-lg-3">
+                        <!-- <label for="">Filtrar por estatus:</label>
+                        <select name="" id="">
+                            <option value="">Todas</option>
+                            <option value="">Abiertas</option>
+                            <option value="">Cerradas</option>
+                        </select> -->
+                    </div>
+                </div>
+                <table class="table table-sm table-bordered">
+                    <thead>
+                        <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Observador</th>
+                        <th scope="col">Departamento</th>
+                        <th scope="col">Responsable</th>
+                        <th scope="col">Fecha reporte</th>
+                        <th scope="col">Estatus</th>
+                        <th class="text-center" scope="col">Detalles</th>
+                        <th class="text-center" scope="col">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-desviaciones">
+                       
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="modal fade" id="modalDetalles" tabindex="-1" role="dialog" aria-labelledby="modalDetalles" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLongTitle">Desviacion : <span id="title-m-folio-m">xxxx</span></h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true" class='fas fa-window-close'></span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row d-flex justify-content-around">
+                            <div class="col-lg-3">
+                                <p class="title-info-dev">Fecha Apertura:</p>
+                                <span class="dev-info-span" id="desv-m-fecha"></span>
+                            </div>
+                            <div class="col-lg-3">
+                                <p class="title-info-dev">Area:</p>
+                                <span class="dev-info-span" id="desv-m-area"></span>
+                            </div>
+                            <div class="col-lg-4">
+                                <p class="title-info-dev">Observador:</p>
+                                <span class="dev-info-span" id="desv-m-observador"></span>
+                            </div>
+                            <div class="col-lg-2">
+                                 <p class="title-info-dev">Estatus:</p>
+                                <span class="dev-info-span" id="desv-m-estatus"></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <p class="title-info-dev">Descripcion:</p>
+                                <span class="dev-info-span" id="desv-m-descripcion"></span>
+                            </div>
+                            <div class="col-lg-12">
+                                <p class="title-info-dev">Sugerencias:</p>
+                                <span class="dev-info-span" id="desv-m-sugerencia"></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-2">
+                                <p class="title-info-dev">Tipo:</p>
+                                <span class="dev-info-span" id="desv-m-tipo"></span>
+                            </div>
+                            <div class="col-lg-3">
+                                <p class="title-info-dev">Clasificacion:</p>
+                                <span class="dev-info-span" id="desv-m-clasificacion"></span>
+                            </div>
+                            <div class="col-lg-2">
+                                <p class="title-info-dev">Responsable:</p>
+                                <span class="dev-info-span" id="desv-m-responsable"></span>
+                            </div>
+                            
+                        </div>
+                        <div class="row divider mydivider2"></div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <p class="title-info-dev">Comentarios:</p>
+                                <span class="dev-info-span" id="desv-m-comentarios"></span>
+                            </div>
+                            <div class="col-lg-3">
+                                <p class="title-info-dev">Fecha Compromiso:</p>
+                                <span class="dev-info-span" id="desv-m-fechaC"></span>
+                            </div>
+                            <div class="col-lg-3">
+                                <p class="title-info-dev">Fecha real cierre:</p>
+                                <span class="dev-info-span" id="desv-m-fechaR"></span>
+                            </div>
+                        </div>
+                        <div class="row divider mydivider"></div>
+                        <div class="row">
+                            <div class="col-lg-6">
+                            Hallazgos:
+                                <div class="content-files" id="content-files-problem">
+                                    
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                            Evidencias: 
+                                <div class="content-files" id="content-files-solution">
+                                    
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 d-flex justify-content-center" id="content-file-principal">
+                            </div>
+                        </div>
+                        
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="modalProcesar" tabindex="-1" role="dialog" aria-labelledby="modalProcesar" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLongTitle">Desviacion : <span id="title-m-folio-p">xxxx</span></h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true" class='fas fa-window-close'></span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-lg-8">
+                                <div class="form-group">
+                                    <label class="label" for="name">Comentarios:</label>
+                                    <input type="text" class="form-control" name="desviacion-comentarios" id="desviacion-comentarios">
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label class="label" for="name">Archivos:</label>
+                                    <input type="file" class="form-control" name="desviacion-archivosResponsable" id="desviacion-archivosResponsable" multiple  accept="image/*">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <div class="loader" id="loader1"></div>
+                        <button type="button" class="btn btn-primary" id="btn-closeDeviation">Cerrar desviacion</button>
+                    </div>
+                </div>
+            </div>    
+        </div>
+        <div class="modal fade" id="modalFechacompromiso" tabindex="-1" role="dialog" aria-labelledby="modalFechacompromiso" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLongTitle">Desviacion : <span id="title-m-folio-f">xxxx</span></h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true" class='fas fa-window-close'></span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    <label class="label" for="name">Fecha compromiso de cierre</label>
+                                    <input type="date" class="form-control" name="desviacion-fechaCompromiso" id="desviacion-fechaCompromiso">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <div class="loader" id="loader2"></div>
+                        <button type="button" class="btn btn-primary" id="btn-updateFecha">Actualizar Fecha</button>
+                    </div>
+                </div>
+            </div>    
+        </div>
+        <div class="modal fade" id="modalNotificacion" tabindex="-1" role="dialog" aria-labelledby="modalNotificacion" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLongTitle">Desviacion : <span id="title-m-folio-n">xxxx</span></h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true" class='fas fa-window-close'></span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    <label class="label" for="name">Mensaje</label>
+                                    <input type="text" class="form-control" name="desviacion-Notificacion" id="desviacion-Notificacion">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <div class="loader" id="loader2"></div>
+                        <button type="button" class="btn btn-primary" id="btn-sendNotificacion">Enviar notificacion</button>
+                    </div>
+                </div>
+            </div>    
+        </div>
+        <div style='border-style: 1px solid #005abb;'></div>
+        <script src="js/jquery/jquery-3.3.1.min.js"></script>
+        <script src="js/bootstrap/bootstrap.js"></script>
+        <script src="js/sweetalert/sweetalert.js"></script>
+        <script src="js/main.js"></script>
+        <script src="js/frontend/desviaciones.js"></script>
+
+        <script>
+            $(document).ready(function(){	
+                getDeviationsByUser();
+               var fecha = setDate();
+               document.getElementById('desviacion-fechaCompromiso').value = fecha;
+            })
+        </script>
+</body>
+</html>
